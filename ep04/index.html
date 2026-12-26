@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메타 뮤즈 실전 활용 6가지 | @ai_1min_auto</title>
+<style>
+  :root{--bg:#FAF6EE;--navy:#152238;--soft:#4A5870;--coral:#F45B3E;--teal:#3E8B87;--border:#E5DDD0;--card:#FFFFFF}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.58;padding:24px 16px 56px}
+  .wrap{max-width:640px;margin:0 auto}
+  .badge{display:inline-block;background:var(--teal);color:#fff;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+  h1{font-size:26px;line-height:1.28;margin:0 0 8px;letter-spacing:-0.02em}
+  .sub{font-size:15px;color:var(--soft);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+  .step{display:inline-block;background:rgba(45,98,255,.1);color:#2D62FF;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  h2{font-size:18px;margin:0 0 8px}
+  .prompt{background:#152238;color:#fff;border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin:10px 0 12px;line-height:1.55}
+  .btn{appearance:none;border:0;background:var(--coral);color:#fff;font-weight:700;font-size:14px;padding:10px 16px;border-radius:10px;cursor:pointer;width:100%}
+  .btn.ok{background:var(--teal)}
+  .foot{text-align:center;font-size:13px;color:var(--soft);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">실전 활용</span>
+  <h1>혼자 일하는데 팀 하나 굴리는 법<br>메타 뮤즈 실전 6가지</h1>
+  <p class="sub">아래 프롬프트 그대로 복붙해서 내 업무·계정에 바로 써 보세요.</p>
+
+  <div class="card">
+    <span class="step">활용 01 / 06</span>
+    <h2>잘 된 릴스 구조 쪼개기</h2>
+    <div class="prompt" id="m1">이 릴스 링크 분석해서
+1) 첫 2초 훅이 왜 멈추게 했는지
+2) 본문 전개 순서와 댓글 유도 장치
+3) 그대로 베끼지 않고 내 계정 주제에 맞게 바꾼 기획안 1개
+한눈에 정리해 줘.</div>
+    <button class="btn" onclick="cp('m1',this)">01번 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step">활용 02 / 06</span>
+    <h2>유튜브 핵심 3줄 압축</h2>
+    <div class="prompt" id="m2">이 유튜브 주제에서 지금 바로 써먹을
+핵심 팁 3가지랑 주의점 1가지만
+인스타 카드뉴스용으로 짧게 뽑아 줘.</div>
+    <button class="btn" onclick="cp('m2',this)">02번 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step">활용 03 / 06</span>
+    <h2>타깃·후보 리스트 정리</h2>
+    <div class="prompt" id="m3">우리 서비스에 관심 가질 만한 업종·채널 후보 10곳을 표로 정리하고
+지역·규모·특징별로 나눠 줘.
+첫 연락에 보낼 짧은 한 줄 멘트도 같이 써 줘.</div>
+    <button class="btn" onclick="cp('m3',this)">03번 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step">활용 04 / 06</span>
+    <h2>카드뉴스 8장 기획·시안</h2>
+    <div class="prompt" id="m4">이 주제로 인스타 카드뉴스 8장 구성표 짜고,
+표지 카피는 크기 대비 강하게 3가지 버전으로 먼저 뽑아 줘.
+초보자도 클릭하고 싶게 쉽게 써 줘.</div>
+    <button class="btn" onclick="cp('m4',this)">04번 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step">활용 05 / 06</span>
+    <h2>정보성 답글 초안 3개</h2>
+    <div class="prompt" id="m5">방금 달린 이 댓글들에 "감사합니다" 말고
+다른 사람도 도움 될 한 줄 정보를 넣어 답글 초안 3개만 써 줘.
+자주 묻는 질문은 다음 게시물 주제로 모아 줘.</div>
+    <button class="btn" onclick="cp('m5',this)">05번 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step">활용 06 / 06</span>
+    <h2>30초 릴스 대본 변환</h2>
+    <div class="prompt" id="m6">방금 만든 카드뉴스 핵심만 뽑아서
+30초짜리 릴스 대본(첫 2초 훅 포함)이랑
+캡션·해시태그·댓글 키워드 CTA까지 한 번에 써 줘.</div>
+    <button class="btn" onclick="cp('m6',this)">06번 복사하기</button>
+  </div>
+
+  <p class="foot">@ai_1min_auto · 1분 AI 자동화</p>
+</div>
+<script>
+function cp(id,btn){
+  var t=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(t).then(function(){
+    var o=btn.innerText; btn.innerText='복사 완료!'; btn.classList.add('ok');
+    setTimeout(function(){btn.innerText=o;btn.classList.remove('ok')},1800);
+  });
+}
+</script>
+</body>
+</html>
