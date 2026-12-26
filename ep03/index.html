@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EE">
+<title>EP.03 · 편집 1도 몰라도 영상 1분 만에 만드는 메타 뮤즈 가이드 · @ai_1min_auto</title>
+<meta name="description" content="메타 뮤즈로 AI 영상 생성, 무음 컷 편집, 자동 자막, 모션그래픽, 1080×1920 릴스 내보내기까지 끝내는 무료 가이드와 복붙 프롬프트 7종.">
+<meta property="og:title" content="EP.03 · 메타 뮤즈 AI 영상 편집 무료 가이드">
+<meta property="og:description" content="설치 순서부터 복붙용 프롬프트 7종까지 한 번에 정리했어요.">
+<meta property="og:type" content="article">
+<style>
+  :root{
+    --bg:#FAF6EE;
+    --navy:#152238;
+    --muted:#5A667A;
+    --card:#FFFFFF;
+    --line:#E7DFD2;
+    --coral:#F45B3E;
+    --coral-soft:#FEEEE9;
+    --teal:#3E8B87;
+    --teal-soft:#E7F4F2;
+    --code-bg:#152238;
+    --code-ink:#F7F5F0;
+    --radius:20px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--navy);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;
+    line-height:1.65;
+    word-break:keep-all;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:24px 18px 64px}
+  .badge{
+    display:inline-block;padding:6px 14px;border-radius:999px;
+    background:var(--coral);color:#fff;font-size:13px;font-weight:700;letter-spacing:-.2px;
+  }
+  h1{font-size:28px;line-height:1.25;margin:14px 0 8px;letter-spacing:-.6px}
+  h1 span{color:var(--coral)}
+  .lead{color:var(--muted);font-size:15px;margin:0 0 22px}
+  .card{
+    background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-bottom:14px;
+  }
+  .card.warn{border-color:var(--coral);background:#FFFDFB}
+  .card h2{font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .tag{
+    font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:var(--teal-soft);color:var(--teal);
+  }
+  .tag.coral{background:var(--coral-soft);color:var(--coral)}
+  .list{margin:0;padding-left:18px;color:var(--navy);font-size:15px}
+  .list li{margin:6px 0}
+  .prompt-box{
+    position:relative;background:var(--code-bg);color:var(--code-ink);
+    border-radius:14px;padding:16px 16px 14px;font-size:14px;line-height:1.6;
+    white-space:pre-wrap;margin-top:10px;
+  }
+  .copy-btn{
+    display:inline-flex;align-items:center;gap:6px;margin-top:10px;
+    border:0;border-radius:10px;background:var(--coral);color:#fff;
+    padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  .copy-btn.done{background:var(--teal)}
+  .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:28px}
+  .foot a{color:var(--navy);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">AI 1분 자동화 · EP.03</span>
+  <h1>편집 1도 몰라도<br><span>영상 1분 만에</span> 만드는 법</h1>
+  <p class="lead">메타 뮤즈로 클립 생성부터 무음 컷, 자동 자막, 모션그래픽, 1080×1920 릴스 내보내기까지 끝내는 무료 가이드예요. 아래 <b>복사하기</b> 버튼을 눌러 바로 써 보세요.</p>
+
+  <div class="card">
+    <h2><span class="tag">준비</span> 꼭 알아 둘 도구 3종</h2>
+    <ul class="list">
+      <li><b>FFmpeg</b> — 무음 컷 삭제, 클립 이어붙이기, 오디오 밸런스, 9:16 변환</li>
+      <li><b>Whisper</b> — 음성에서 타임코드 포함 자막(SRT) 자동 추출</li>
+      <li><b>Remotion</b> — 키워드 강조, 카드 팝업, 진행 바 모션그래픽</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag coral">마스터</span> 전체 공정 한 번에 시키기</h2>
+    <div class="prompt-box" id="p0">너는 인스타 릴스 전문 AI 영상 편집자야.
+작업 폴더의 raw.mp4를 받아서 아래 순서대로 1080x1920(9:16, 30fps) 완성본을 만들어 줘.
+
+1. FFmpeg로 0.5초 이상 무음 구간과 말 더듬은 부분 컷 편집
+2. Whisper로 한국어 자막(SRT) 추출 (한 줄 12~16자 이내)
+3. 핵심 숫자·키워드는 코랄(#F45B3E) 색상으로 강조
+4. 상단 진행 바 추가, 자막은 하단 UI에 안 가리게 안전 영역 안쪽 배치
+5. 목소리 기준으로 볼륨 정규화 후 output_reel.mp4로 저장
+
+작업 전 각 단계에서 실행할 계획을 먼저 짧게 보여 주고 시작해.</div>
+    <button class="copy-btn" onclick="copyText('p0', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">프롬프트 1</span> 10초 원본 클립 생성 (뮤즈 비디오 2)</h2>
+    <div class="prompt-box" id="p1">밝은 책상 위 노트북 화면이 켜지며 따뜻한 아침 햇살이 드는 10초 세로 영상(9:16).
+잔잔한 로파이 배경음과 가벼운 키보드 타건음을 포함해 줘.
+과한 자막이나 워터마크는 넣지 말고 깔끔한 미니멀 톤으로 만들어 줘.</div>
+    <button class="copy-btn" onclick="copyText('p1', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">프롬프트 2</span> 무음·군더더기 컷 편집</h2>
+    <div class="prompt-box" id="p2">raw.mp4에서 0.5초 이상 조용한 무음 구간을 FFmpeg로 자동 감지해서 잘라 줘.
+말 끝과 시작이 답답하게 잘리지 않도록 앞뒤 0.1초 여유를 남기고,
+컷이 자연스럽게 이어지게 cut.mp4로 저장해 줘.</div>
+    <button class="copy-btn" onclick="copyText('p2', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">프롬프트 3</span> 한국어 자동 자막 만들기</h2>
+    <div class="prompt-box" id="p3">cut.mp4의 음성을 Whisper로 분석해서 한국어 자막 파일(subs.srt)을 만들어 줘.
+인스타 릴스에서 잘 읽히게 한 줄 최대 14자 안팎으로 자연스럽게 끊어 주고,
+고유명사나 숫자 오타 가능성이 있는 줄은 따로 목록으로 표시해 줘.</div>
+    <button class="copy-btn" onclick="copyText('p3', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">프롬프트 4</span> 핵심 키워드 모션그래픽</h2>
+    <div class="prompt-box" id="p4">Remotion을 사용해서 자막과 함께 깔끔한 모션그래픽을 얹어 줘.
+배경은 크림(#FAF6EE), 기본 글자는 딥네이비(#152238), 핵심 숫자와 단어만 코랄(#F45B3E)로 살짝 확대 팝업해 줘.
+상단에는 영상 길이에 맞춰 차오르는 얇은 진행 바를 넣어 줘.</div>
+    <button class="copy-btn" onclick="copyText('p4', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">프롬프트 5</span> 오디오 & BGM 밸런스</h2>
+    <div class="prompt-box" id="p5">목소리가 또렷하게 들리도록 FFmpeg loudnorm으로 음량을 정규화해 줘.
+배경음악(bgm.mp3)은 목소리 대비 5~10% 수준으로 작게 깔고,
+끝날 때 1.5초 동안 자연스럽게 페이드아웃 처리해 줘.</div>
+    <button class="copy-btn" onclick="copyText('p5', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag">프롬프트 6</span> 10초 미리보기 테스트</h2>
+    <div class="prompt-box" id="p6">전체 영상을 렌더하기 전에 앞부분 10초만 preview_10s.mp4로 먼저 뽑아 줘.
+자막 위치가 인스타 하단 버튼과 겹치지 않는지, 폰트 크기와 색감이 깔끔한지 먼저 검수할게.</div>
+    <button class="copy-btn" onclick="copyText('p6', this)">복사하기</button>
+  </div>
+
+  <div class="card">
+    <h2><span class="tag coral">프롬프트 7</span> 1080×1920 릴스 최종 내보내기</h2>
+    <div class="prompt-box" id="p7">최종본을 인스타 릴스 업로드 표준(1080x1920, 30fps, H.264, AAC 48kHz, MP4)으로 내보내 줘.
+파일명은 final_reel_1080x1920.mp4로 저장하고,
+총 길이·용량·해상도 확인 결과를 마지막에 보고해 줘.</div>
+    <button class="copy-btn" onclick="copyText('p7', this)">복사하기</button>
+  </div>
+
+  <div class="card warn">
+    <h2><span class="tag coral">주의</span> 실패 안 하려면 딱 3가지</h2>
+    <ul class="list">
+      <li><b>토큰 관리:</b> 처음부터 전체를 여러 번 렌더하지 말고, <b>10초 미리보기</b>로 OK 받은 뒤 전체를 뽑으세요.</li>
+      <li><b>자막 검수:</b> 고유명사·영어·신조어는 가끔 오타가 나니 업로드 전 10초만 눈으로 확인하세요.</li>
+      <li><b>‘1분’의 의미:</b> 명령을 시키는 시간이 1분이고, 실제 렌더링은 영상 길이에 따라 몇 분 걸릴 수 있어요.</li>
+    </ul>
+  </div>
+
+  <div class="foot">
+    만든 곳: <a href="https://instagram.com/ai_1min_auto" target="_blank" rel="noopener">@ai_1min_auto</a> · 저장하고 필요할 때 꺼내 쓰세요!
+  </div>
+</div>
+
+<script>
+function copyText(id, btn){
+  const el = document.getElementById(id);
+  const txt = el.innerText;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>done(btn)).catch(()=>fallback(txt,btn));
+  } else fallback(txt,btn);
+}
+function fallback(txt, btn){
+  const ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); done(btn); } catch(e){}
+  document.body.removeChild(ta);
+}
+function done(btn){
+  const old = btn.textContent;
+  btn.textContent = '복사 완료!';
+  btn.classList.add('done');
+  setTimeout(()=>{ btn.textContent = old; btn.classList.remove('done'); }, 1600);
+}
+</script>
+</body>
+</html>
