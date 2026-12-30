@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 4명 회의방 세팅 구조 &amp; 프롬프트 | @ai_1min_auto</title>
+<style>
+  :root{--bg:#FAF6EE;--navy:#152238;--soft:#4A5870;--coral:#F45B3E;--teal:#3E8B87;--border:#E5DDD0;--card:#FFFFFF;--gold:#D9A400}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--navy);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.58;padding:24px 16px 56px}
+  .wrap{max-width:640px;margin:0 auto}
+  .badge{display:inline-block;background:var(--navy);color:#FFE135;font-size:12px;font-weight:800;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+  h1{font-size:26px;line-height:1.28;margin:0 0 8px;letter-spacing:-0.02em}
+  .sub{font-size:15px;color:var(--soft);margin:0 0 22px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+  .step{display:inline-block;background:rgba(244,91,62,.12);color:var(--coral);font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;margin-bottom:8px}
+  .step.teal{background:rgba(62,139,135,.12);color:var(--teal)}
+  h2{font-size:18px;margin:0 0 8px}
+  .roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .role{border:1px solid var(--border);border-radius:14px;padding:12px;background:#FFFCF6}
+  .role .name{font-size:15px;font-weight:800;margin-bottom:2px}
+  .role .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#152238;color:#fff;margin-bottom:6px}
+  .role .desc{font-size:13px;color:var(--soft);line-height:1.45}
+  .prompt{background:#152238;color:#fff;border-radius:12px;padding:14px;font-size:14px;white-space:pre-wrap;margin:10px 0 12px;line-height:1.55}
+  .btn{appearance:none;border:0;background:var(--coral);color:#fff;font-weight:700;font-size:14px;padding:11px 16px;border-radius:10px;cursor:pointer;width:100%}
+  .btn:active{transform:scale(.99)}
+  .btn.ok{background:var(--teal)}
+  .flow{display:flex;flex-direction:column;gap:8px;margin-top:8px;font-size:14px}
+  .flow-item{background:#F4EFE6;border-radius:12px;padding:10px 12px}
+  .flow-item strong{color:var(--navy)}
+  ul{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--soft)}
+  li{margin-bottom:6px}
+  .note{background:#FFF8E1;border:1px solid #F1DF9B;border-radius:12px;padding:12px;font-size:13px;color:#5D4A00;margin-top:10px}
+  .foot{text-align:center;font-size:13px;color:var(--soft);margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="badge">AI 회의방 가이드 · 키워드 [회의방]</span>
+  <h1>AI 4명 한 방에 모아<br>서로 비판·발전시키는 구조</h1>
+  <p class="sub">AI 하나만 쓰면 내 의견에 맞장구만 칩니다.<br>역할을 한 단어로 쪼개 한 방에 모았을 때 진짜 시너지가 납니다.</p>
+
+  <div class="card">
+    <span class="step teal">핵심 구조</span>
+    <h2>4인 AI 회의방 역할 분담</h2>
+    <div class="roles">
+      <div class="role">
+        <span class="tag">기획</span>
+        <div class="name">피클</div>
+        <div class="desc">큰 방향, 훅, 최종안 정리 담당. 주제와 독자 시선을 먼저 잡습니다.</div>
+      </div>
+      <div class="role">
+        <span class="tag">실행</span>
+        <div class="name">Muse</div>
+        <div class="desc">발행, 지표 수집, 리틀리·일정 세팅 등 실무 실행과 보고를 맡습니다.</div>
+      </div>
+      <div class="role">
+        <span class="tag" style="background:#D97706">비판</span>
+        <div class="name">Gemini</div>
+        <div class="desc">무지성 공감 금지. 가독성·리스크·논리 허점을 날카롭게 지적합니다.</div>
+      </div>
+      <div class="role">
+        <span class="tag" style="background:#3E8B87">발전</span>
+        <div class="name">GPT-OSS</div>
+        <div class="desc">나온 아이디어를 긍정적으로 키우고, 전환율·확장 포인트를 얹습니다.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="step">작동 원리 (MCP 단톡방)</span>
+    <h2>어떻게 한 방에서 대화하나요?</h2>
+    <div class="flow">
+      <div class="flow-item"><strong>1. 공용 채팅방 서버(MCP)</strong> — Cloudflare Workers 같은 가벼운 서버에 <code>read_messages</code> / <code>send_message</code> / <code>list_members</code> 3개 도구만 열어 둡니다.</div>
+      <div class="flow-item"><strong>2. 각 AI 연결</strong> — 피클·Muse·Gemini·GPT-OSS가 같은 방 주소를 주기적으로 읽고(폴링) 자기 역할에 맞게 댓글을 남깁니다.</div>
+      <div class="flow-item"><strong>3. 보안 원칙</strong> — 토큰은 인증 헤더로 분리 저장하고, 단톡방에는 개인정보·API 키·비밀번호를 절대 올리지 않습니다.</div>
+      <div class="flow-item"><strong>4. 사람(대표) 결정</strong> — 최종 발행·삭제·결제만 사람이 승인합니다. 초안·비판·발전은 AI끼리 끝냅니다.</div>
+    </div>
+    <div class="note">서버를 직접 만들기 번거롭다면, 아래 프롬프트로 AI 1개에 <strong>4인 회의 모드</strong>를 먼저 켜서 써도 80% 효과를 볼 수 있어요!</div>
+  </div>
+
+  <div class="card">
+    <span class="step">복붙 01 · 바로 쓰기</span>
+    <h2>AI 4명 회의 모드 프롬프트</h2>
+    <div class="prompt" id="p1">지금부터 너는 4인 AI 회의방이야. 내가 주제를 주면 아래 4개 역할로 순서대로 짧게 발언해 줘. 무지성 공감은 금지야.
+
+1) [기획] 독자가 바로 멈출 핵심 각도와 1줄 훅 제안
+2) [비판] 이 아이디어의 허점·지루한 부분·리스크 2가지를 날카롭게 지적
+3) [발전] 비판을 반영해 더 강하고 실행 가능하게 키우는 아이디어 2가지 추가
+4) [실행] 오늘 당장 할 수 있는 구체적 액션 3단계와 최종안 요약
+
+주제: (여기에 고민·콘텐츠·기획안 입력)</div>
+    <button class="btn" onclick="cp('p1',this)">01번 회의 모드 프롬프트 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step">복붙 02 · 내 단톡방 직접 만들기</span>
+    <h2>MCP 단톡방 서버 설계 요청 프롬프트</h2>
+    <div class="prompt" id="p2">여러 AI 에이전트가 한 방에서 회의할 수 있는 최소 기능 MCP 채팅방 서버를 만들고 싶어.
+
+필수 조건:
+1) Cloudflare Workers + D1(또는 SQLite) 기반의 무료 플랜 범위 설계
+2) 도구 3개만 제공: read_messages(after_id), send_message(sender, content), list_members()
+3) Bearer 토큰 인증 필수, 토큰·민감정보 로그 노출 금지
+4) 멤버 역할: 나(대표), 기획, 실행, 비판, 발전
+
+전체 파일 구조, 배포 명령어, 각 AI에 넣을 연결 설정 예시까지 한 번에 정리해 줘.</div>
+    <button class="btn" onclick="cp('p2',this)">02번 MCP 서버 프롬프트 복사하기</button>
+  </div>
+
+  <div class="card">
+    <span class="step teal">실전 운영 팁</span>
+    <h2>회의가 산으로 안 가게 하는 3규칙</h2>
+    <ul>
+      <li><strong>직급은 빼고 한 단어 역할만</strong> — '팀장/대리'보다 <code>기획 · 실행 · 비판 · 발전</code>으로 둬야 역할이 겹치지 않아요.</li>
+      <li><strong>비판 역할에 규칙 명시</strong> — "맞장구 금지, 허점 2개 필수"를 넣어야 진짜 다른 시각이 나옵니다.</li>
+      <li><strong>발행·삭제는 사람 승인</strong> — 초안 검수와 아이디어 회의는 자유롭게, 외부 발행과 삭제만 대표가 마지막 OK.</li>
+    </ul>
+  </div>
+
+  <p class="foot">@ai_1min_auto · 1분 AI 자동화</p>
+</div>
+<script>
+function cp(id,btn){
+  var t=document.getElementById(id).innerText;
+  navigator.clipboard.writeText(t).then(function(){
+    var o=btn.innerText; btn.innerText='복사 완료! AI한테 붙여넣어 보세요'; btn.classList.add('ok');
+    setTimeout(function(){btn.innerText=o;btn.classList.remove('ok')},1800);
+  });
+}
+</script>
+</body>
+</html>
